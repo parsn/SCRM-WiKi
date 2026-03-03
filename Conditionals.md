@@ -1,0 +1,171 @@
+# Conditionals Reference
+
+All conditionals support negation with `no` prefix unless noted. Some have semantic opposites: `help`/`harm`, `alive`/`dead`, `isplayer`/`isnpc`, `inrange`/`outrange`.
+
+**Table columns:**
+- **Description** — what the conditional checks
+- **No** — supports `no` prefix negation
+- **Multi** — supports multi-value OR (`/`), AND (`&`), or comparison operators (`>`, `<`, `>=`, `<=`, `=`, `~=`)
+- **NP** — minimum Nampower version required
+- **Addon** — addon required or recommended
+
+## Player Conditionals (@player)
+
+These always evaluate against the player. Cannot be redirected with `@unit`.
+
+| Conditional | Description | No | Multi | Example | NP | Addon |
+|-------------|-------------|:--:|:-----:|---------|:--:|-------|
+| `cdgcd` | Spell/item CD remaining (includes GCD) | ✅ | ✅ | `[cdgcd:Sprint>0]` | | |
+| `channeled` | Player is channeling | ✅ | ✅ | `[channeled]` `[channeled:Arcane_Missiles]` | | |
+| `checkcasting` | True if NOT casting (specific spell) | — | ✅ | `[checkcasting]` `[checkcasting:Frostbolt]` | | |
+| `checkchanneled` | True if NOT channeling (specific spell) | — | ✅ | `[checkchanneled]` `[checkchanneled:Evocation]` | | |
+| `combat` | In combat (player default, or unit) | ✅ | ✅ | `[combat]` `[combat:target]` | | |
+| `combo` | Combo points | ✅ | ✅ | `[combo:>=4]` | | |
+| `cooldown` | Spell/item CD remaining (ignores GCD) | ✅ | ✅ | `[cooldown:Sprint<5]` | | |
+| `druidmana` | Druid mana while shapeshifted | — | ✅ | `[druidmana:>=500]` | | |
+| `equipped` | Item or weapon type equipped | ✅ | ✅ | `[equipped:Daggers/Swords]` | | |
+| `form` / `stance` | Shapeshift form or stance index | ✅ | ✅ | `[form:1/3]` `[stance:2]` | | |
+| `gcd` | GCD is active / time remaining | ✅ | ✅ | `[gcd]` `[gcd:<1]` | | |
+| `group` | Player is in group type | ✅ | ✅ | `[group:party/raid]` | | |
+| `hastarget` | Player has a target | — | — | `[hastarget]` | | |
+| `incominghit` | Incoming attack type/timing | ✅ | ✅ | `[incominghit:crushing]` `[noincominghit:crit]` | v2.24 | |
+| `keydown` | Key is currently held down | ✅ | ✅ | `[keydown:f]` `[keydown:space/enter]` | v2.41 | |
+| `known` | Spell/talent known (with rank) | ✅ | ✅ | `[known:Berserk]` `[known:Frostbolt>#2]` | | |
+| `lastswing` | Player melee swing type/timing | ✅ | ✅ | `[lastswing:dodge]` `[lastswing:<2]` | v2.24 | |
+| `mhimbue` | Main hand has temporary imbue | ✅ | ✅ | `[mhimbue:Instant_Poison<300]` `[mhimbue:>#5]` | | |
+| `mod` | Modifier key pressed | ✅ | ✅ | `[mod:alt/ctrl]` | | |
+| `moving` | Moving / speed % | ✅ | ✅ | `[moving]` `[moving:>100&<200]` | | MonkeySpeed (speed %) |
+| `mybuff` | Player has buff (with time/stacks) | ✅ | ✅ | `[mybuff:Thorns<5]` `[nomybuff:MotW/GotW]` | | |
+| `mybuffcapped` | Player buff bar full (32) | ✅ | — | `[nomybuffcapped]` | v2.20 | |
+| `mybuffcount` | Player buff slot count (32 max) | ✅ | ✅ | `[mybuffcount:>15]` `[nomybuffcount:>28]` | | |
+| `mycc` | Player has CC effect | ✅ | ✅ | `[mycc:stun/silence]` `[nomycc]` | | |
+| `mydebuff` | Player has debuff (with time/stacks) | ✅ | ✅ | `[mydebuff:Curse_of_Agony]` | | |
+| `mydebuffcapped` | Player debuff bar full (16) | ✅ | — | `[nomydebuffcapped]` | v2.20 | |
+| `myhp` | Player HP % | — | ✅ | `[myhp:<30]` `[myhp:>20&<50]` | | |
+| `myhplost` | Player HP deficit (max - current) | — | ✅ | `[myhplost:>500]` | | |
+| `mylevel` | Player level | — | ✅ | `[mylevel:=60]` | | |
+| `mypower` | Player mana/rage/energy % | — | ✅ | `[mypower:>50]` | | |
+| `mypowerlost` | Player power deficit | — | ✅ | `[mypowerlost:>200]` | | |
+| `myrawhp` | Player raw HP value | — | ✅ | `[myrawhp:>1000]` | | |
+| `myrawpower` | Player raw power value | — | ✅ | `[myrawpower:>=40]` | | |
+| `nextslamclip` / `nonextslamclip` | Instant now will/won't cause next Slam to clip | ✅ | — | `[nonextslamclip]` | | SP_SwingTimer |
+| `notarget` | Player has no target | — | — | `[notarget]` | | |
+| `ohimbue` | Off hand has temporary imbue | ✅ | ✅ | `[noohimbue]` `[ohimbue:Crippling_Poison]` | | |
+| `onswingpending` | On-swing spell pending | ✅ | — | `[onswingpending]` | v2.12 | |
+| `pet` | Has active pet (with family) | ✅ | ✅ | `[pet]` `[pet:Cat/Wolf]` | | |
+| `queuedspell` | Spell is queued | ✅ | ✅ | `[queuedspell]` `[queuedspell:Fireball]` | v2.12 | |
+| `reactive` | Reactive ability available (on bar) | ✅ | ✅ | `[reactive:Overpower]` | | |
+| `resting` | In rest area | ✅ | — | `[resting]` | | |
+| `selfcasting` | Player is casting or channeling | ✅ | ✅ | `[selfcasting]` `[noselfcasting:Hearthstone]` | | |
+| `slamclip` / `noslamclip` | Slam now will/won't clip auto-attack | ✅ | — | `[noslamclip]` | | SP_SwingTimer |
+| `spellcasttime` | Spell cast time from tooltip (real-time) | ✅ | ✅ | `[spellcasttime:>1.5]` `[spellcasttime:Frostbolt<2]` | | |
+| `stat` | Player stat value | ✅ | ✅ | `[stat:agi>100]` `[stat:ap>1000]` | | |
+| `stealth` | In stealth (Rogue/Druid) | ✅ | — | `[stealth]` | | |
+| `stimer` | Alias for swingtimer | ✅ | ✅ | `[stimer:<15]` | | SP_SwingTimer |
+| `swimming` | Swimming (Druid only) | ✅ | — | `[swimming]` | | |
+| `swingtimer` | Swing timer % elapsed | ✅ | ✅ | `[swingtimer:>80]` | | SP_SwingTimer |
+| `usable` | Spell/item is usable now | ✅ | ✅ | `[usable:Overpower]` | | |
+| `zone` | Current zone name | ✅ | ✅ | `[zone:Ironforge/Stormwind]` | | |
+
+## Target Conditionals (default @target)
+
+These default to checking the current target. Most can be redirected with `@unit` (e.g., `[@focus,hp:<30]`, `[@mouseover,exists]`).
+
+| Conditional | Description | No | Multi | Example | NP | Addon |
+|-------------|-------------|:--:|:-----:|---------|:--:|-------|
+| `alive` | Unit is alive | ✅ | — | `[alive]` | | |
+| `behind` | Behind target / count behind | ✅ | ✅ | `[behind]` `[behind:>=2]` | | UnitXP_SP3 |
+| `buff` | Target has buff (with time/stacks) | ✅ | ✅ | `[buff:Shield>#3]` `[nobuff:Renew/Rejuv]` | | |
+| `buffcapped` | Target buff bar full (32) | ✅ | — | `[nobuffcapped]` | v2.20 | |
+| `casting` | Target is casting (specific spell) | ✅ | ✅ | `[casting]` `[casting:Heal]` | | |
+| `casttime` | Target cast time remaining (seconds) | ✅ | ✅ | `[casttime:<0.5]` | | |
+| `cc` | Target has CC effect | ✅ | ✅ | `[cc:stun/fear]` `[nocc:polymorph]` | | |
+| `channeltime` | Target channel time remaining (seconds) | ✅ | ✅ | `[channeltime:<0.5]` | | |
+| `class` | Target class (players only) | ✅ | ✅ | `[class:Warrior/Priest]` | | |
+| `cursive` | GUID-based debuff tracking (time remaining) | ✅ | ✅ | `[cursive:Rake<3]` `[nocursive:Rip]` | | Cursive |
+| `dead` | Unit is dead | ✅ | — | `[dead]` | | |
+| `debuff` | Target has debuff (with time/stacks) | ✅ | ✅ | `[debuff:Moonfire<4]` `[nodebuff:Rake]` | | |
+| `debuffcapped` | Target debuff bar full | ✅ | — | `[nodebuffcapped]` | v2.20 | |
+| `distance` | Distance in yards | ✅ | ✅ | `[distance:<40]` | | UnitXP_SP3 |
+| `exists` | Unit exists | ✅ | — | `[@mouseover,exists]` | | |
+| `harm` | Unit is hostile | ✅ | — | `[harm]` | | |
+| `help` | Unit is friendly | ✅ | — | `[help]` | | |
+| `hp` | Target HP % | — | ✅ | `[hp:<20]` `[hp:>30&<70]` | | |
+| `hplost` | Target HP deficit (max - current) | — | ✅ | `[hplost:>1000]` | | |
+| `immune` | Target is immune (school or CC type) | ✅ | ✅ | `[noimmune:fire]` `[noimmune:stun]` | | |
+| `inrange` | In spell range / count in range | ✅ | ✅ | `[inrange:Charge]` `[inrange:Multi-Shot>1]` | | UnitXP_SP3 (count) |
+| `insight` | In line of sight / count in LoS | ✅ | ✅ | `[insight]` `[insight:>0]` | | UnitXP_SP3 |
+| `isnpc` | Unit is an NPC | ✅ | — | `[isnpc]` | | |
+| `isplayer` | Unit is a player | ✅ | — | `[isplayer]` | | |
+| `istank` | Unit is marked as tank | ✅ | — | `[istank]` `[@focus,istank]` | | pfUI |
+| `level` | Target level (skull = 63) | — | ✅ | `[level:>60]` | | |
+| `meleerange` | In melee range / count in melee | ✅ | ✅ | `[meleerange]` `[meleerange:>1]` | | UnitXP_SP3 |
+| `member` | Target is in party or raid | ✅ | — | `[member]` | | |
+| `multiscan` | Scan enemies by priority, soft-cast | — | ✅ | `[multiscan:nearest]` `[multiscan:skull]` | | UnitXP_SP3 |
+| `mytag` | Target is tapped by you | ✅ | — | `[mytag]` `[nomytag]` | | |
+| `name` | Exact name match (case-insensitive) | ✅ | ✅ | `[name:Onyxia]` `[noname:Critter/Dummy]` | | |
+| `othertag` | Target is tapped by someone else | ✅ | — | `[othertag]` `[noothertag]` | | |
+| `outrange` | Out of spell range / count out | ✅ | ✅ | `[outrange:Charge]` `[outrange:Charge>0]` | | UnitXP_SP3 (count) |
+| `party` | Unit is in your party | ✅ | ✅ | `[party]` `[party:focus]` | | |
+| `power` | Target mana/rage/energy % | — | ✅ | `[power:<30]` | | |
+| `powerlost` | Target power deficit | — | ✅ | `[powerlost:>100]` | | |
+| `powertype` | Target power type | ✅ | ✅ | `[powertype:mana/rage]` | | |
+| `raid` | Unit is in your raid | ✅ | ✅ | `[raid]` `[raid:mouseover]` | | |
+| `rawhp` | Target raw HP value | — | ✅ | `[rawhp:>5000]` | | |
+| `rawpower` | Target raw power value | — | ✅ | `[rawpower:>500]` | | |
+| `resisted` | Last spell was resisted | ✅ | ✅ | `[resisted]` `[resisted:full/partial]` | | |
+| `tag` | Target is tapped by anyone | ✅ | — | `[tag]` `[notag]` | | |
+| `targeting` | Unit is targeting you or a tank | ✅ | ✅ | `[targeting:player]` `[notargeting:tank]` | | pfUI (for tank) |
+| `threat` | Threat % on target (100 = pull) | ✅ | ✅ | `[threat:>80]` | | TWThreat |
+| `tte` | Time to execute threshold (seconds) | ✅ | ✅ | `[tte:<5]` | | TimeToKill |
+| `ttk` | Time to kill target (seconds) | ✅ | ✅ | `[ttk:<10]` | | TimeToKill |
+| `type` | Creature type | ✅ | ✅ | `[type:Undead/Beast]` | | |
+
+## Extended Unit Tokens (Nampower v2.41+)
+
+With Nampower v2.41+, all `[@unit]` redirects support additional token formats beyond standard tokens:
+
+| Token format | Resolves to | Example |
+|---|---|---|
+| `mark1`–`mark8` | Unit bearing that raid marker | `[@mark1,harm]` |
+| `<base>owner` | Owner/summoner of `<base>` | `[@targetowner,help]` — cast on target's owner |
+| `<base>target` | Target of `<base>` | `[@mouseovertarget,hp:<30]` |
+| `<base>pet` | Pet of `<base>` | `[@party1pet,exists]` |
+
+`<base>` can be any standard token (`target`, `mouseover`, `party1`–`party4`, `raid1`–`raid40`…), a GUID string, or a mark token (`mark1`–`mark8`). Suffix matching is case-insensitive.
+
+```lua
+/cast [@targetowner,help] Rejuvenation      -- Heal the owner of your target (e.g. a pet)
+/cast [@mark1target,harm] Polymorph         -- Cast on whatever the skull-marked unit is targeting
+/cast [@party1pet,exists] Mend Pet          -- Heal party1's pet if it exists
+```
+
+## Multi-Unit Count Mode
+
+Range and position conditionals (`meleerange`, `behind`, `insight`, `inrange`, `outrange`) support counting enemies when given an operator + number. Requires UnitXP_SP3. Operators: `>`, `<`, `>=`, `<=`, `=`, `~=`
+
+```lua
+/cast [meleerange:>1] Whirlwind           -- AoE if 2+ enemies in melee
+/cast [behind:>=2] Blade Flurry           -- Cleave if behind 2+ enemies
+/cast [inrange:Multi-Shot>1] Multi-Shot   -- AoE if 2+ in spell range
+/cast [insight:>0] Arcane Explosion       -- AoE if any enemy in LoS
+```
+
+## Multiscan (Target Scanning)
+
+Scans enemies and soft-casts without changing your target. Requires UnitXP_SP3. Scanned targets must be in combat with player (exceptions: current target and `@unit` specified in macro).
+
+| Priority | Description |
+|----------|-------------|
+| `nearest` | Closest enemy |
+| `farthest` | Farthest enemy |
+| `highesthp` / `lowesthp` | Highest/lowest HP % |
+| `highestrawhp` / `lowestrawhp` | Highest/lowest raw HP |
+| `markorder` | First mark in kill order (skull→cross→square→moon→triangle→diamond→circle→star) |
+| `skull` `cross` `square` `moon` `triangle` `diamond` `circle` `star` | Specific raid mark |
+
+```lua
+/cast [multiscan:nearest,nodebuff:Rake] Rake
+/cast [multiscan:skull,harm] Eviscerate
+/cast [multiscan:nearest,notargeting:tank,harm] Taunt
+```
