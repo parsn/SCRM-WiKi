@@ -2,11 +2,11 @@
 
 ## Unit Frames
 
-[pfUI](https://github.com/jrc13245/pfUI), LunaUnitFrames, XPerl, Grid, CT_UnitFrames, agUnitFrames, and more
+[pfUI](https://github.com/me0wg4ming/pfUI), LunaUnitFrames, XPerl, Grid, CT_UnitFrames, agUnitFrames, and more
 
 ## Action Bars
 
-Blizzard, [pfUI](https://github.com/jrc13245/pfUI), Bongos, Discord Action Bars
+Blizzard, [pfUI](https://github.com/me0wg4ming/pfUI), Bongos, Discord Action Bars
 
 ## Integrations
 
@@ -21,4 +21,4 @@ Blizzard, [pfUI](https://github.com/jrc13245/pfUI), Bongos, Discord Action Bars
 | [ClassicFocus](https://github.com/wtfcolt/Addons-for-Vanilla-1.12.1-CFM/tree/master/ClassicFocus) | `@focus` | Focus target support |
 | [SuperMacro](https://github.com/jrc13245/SuperMacro-turtle-SuperWoW) | — | Extended macro support |
 
-> **Note:** For pfUI users, the [jrc13245/pfUI fork](https://github.com/jrc13245/pfUI) includes native SuperCleveRoidMacros integration for proper cooldown, icon, and tooltip display on conditional macros.
+> **Note:** For pfUI users, the [me0wg4ming/pfUI fork](https://github.com/me0wg4ming/pfUI) includes native SuperCleveRoidMacros integration for proper cooldown, icon, and tooltip display on conditional macros.

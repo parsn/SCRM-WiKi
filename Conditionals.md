@@ -28,6 +28,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `gcd` | GCD is active / time remaining | ✅ | ✅ | `[gcd]` `[gcd:<1]` | | |
 | `group` | Player is in group type | ✅ | ✅ | `[group:party/raid]` | | |
 | `hastarget` | Player has a target | — | — | `[hastarget]` | | |
+| `inbag` | Item exists in bags or equipped | ✅ | ✅ | `[inbag:Hearthstone]` `[noinbag:Soul_Shard]` | | |
 | `incominghit` | Incoming attack type/timing | ✅ | ✅ | `[incominghit:crushing]` `[noincominghit:crit]` | v2.24 | |
 | `keydown` | Key is currently held down | ✅ | ✅ | `[keydown:f]` `[keydown:space/enter]` | v2.41 | |
 | `known` | Spell/talent known (with rank) | ✅ | ✅ | `[known:Berserk]` `[known:Frostbolt>#2]` | | |
@@ -56,6 +57,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `queuedspell` | Spell is queued | ✅ | ✅ | `[queuedspell]` `[queuedspell:Fireball]` | v2.12 | |
 | `reactive` | Reactive ability available (on bar) | ✅ | ✅ | `[reactive:Overpower]` | | |
 | `resting` | In rest area | ✅ | — | `[resting]` | | |
+| `rooted` | Player is rooted | ✅ | — | `[rooted]` `[norooted]` | v2.36 | |
 | `selfcasting` | Player is casting or channeling | ✅ | ✅ | `[selfcasting]` `[noselfcasting:Hearthstone]` | | |
 | `slamclip` / `noslamclip` | Slam now will/won't clip auto-attack | ✅ | — | `[noslamclip]` | | SP_SwingTimer |
 | `spellcasttime` | Spell cast time from tooltip (real-time) | ✅ | ✅ | `[spellcasttime:>1.5]` `[spellcasttime:Frostbolt<2]` | | |
