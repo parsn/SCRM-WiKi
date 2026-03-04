@@ -30,3 +30,17 @@ Automatically adjusts tracked durations for talents (Imp. Gouge, Taste for Blood
 - **Molten Blast** (Shaman): Flame Shock refresh detection
 - **Conflagrate** (Warlock): Immolate reduction tracking
 - **Dark Harvest** (Warlock): DoT acceleration compensation
+
+## Macro Syntax Checker
+
+Validates macro syntax and reports errors for unknown conditionals, malformed brackets, unrecognized commands, and more.
+
+```lua
+/macrocheck              -- Check all macros
+/macrocheck MyMacro      -- Check a specific macro by name
+/macrocheck all          -- Check all macros (explicit)
+/cleveroid macrocheck 0  -- Disable syntax checker
+/cleveroid macrocheck 1  -- Re-enable syntax checker (default)
+```
+
+The MacroErrorUI extension also provides real-time visual error feedback directly in the macro editor (error panel below the frame + red line highlights). Incompatible with SuperMacro.

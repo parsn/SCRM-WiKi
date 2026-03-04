@@ -34,6 +34,7 @@
 | `/retarget` | — | `/retarget` | Clear invalid target, target nearest enemy |
 | `/runmacro` | — | `/runmacro MyMacro` | Execute macro by name |
 | `/rl` | — | `/rl` | Reload UI |
+| `/macrocheck` | — | `/macrocheck all` | Validate macro syntax (see [Features](Features#macro-syntax-checker)) |
 | `/clearequipqueue` | — | `/clearequipqueue` | Clear equipment swap queue |
 | `/equipqueuestatus` | — | `/equipqueuestatus` | Show equipment queue status |
 

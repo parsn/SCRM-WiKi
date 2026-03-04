@@ -11,5 +11,6 @@
 /cleveroid tankdebug                    -- Debug pfUI tank conditionals
 /cleveroid overflowframe [on|off]       -- Enable/disable player overflow buff frame (default: off)
 /cleveroid overflowtest                 -- Toggle overflow buff frame test mode
+/cleveroid macrocheck 0|1              -- Enable/disable macro syntax checker (default: 1)
 /combotrack show|clear|debug            -- Combo point tracking
 ```
