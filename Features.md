@@ -10,11 +10,32 @@ Auto-learns debuff durations from your casts. 335+ spells pre-configured.
 /cast Wrath                          -- Filler
 ```
 
+**Rank-specific matching:**
+```lua
+/cast [nodebuff:Moonfire(Rank_10)] Moonfire(Rank 10)  -- Only recast if YOUR rank is missing
+/cast [nodebuff:Moonfire] Moonfire                     -- Any rank (backwards compatible)
+```
+
 **Notes:**
 - Existence checks (`[nodebuff]`, `[debuff]`) detect ANY debuff on target
 - Time-remaining checks (`[debuff:X<5]`) use internal tracking from your casts
+- Stack checks (`[debuff:Fire_Vulnerability<#5]`) check debuff stack count
+- Rank-specific checks (`[debuff:Moonfire(Rank_10)]`) match only the specified rank
 - Shared debuffs (Sunder, Faerie Fire) are detected from any source
 - [Cursive](https://github.com/pepopo978/Cursive) provides GUID-based tracking with better accuracy (handles target switching, pending casts, debuff cap)
+
+## Ranged Clip Prevention
+
+Prevents cast-time spells from delaying your next ranged auto-shot. Requires SP_SwingTimer.
+
+```lua
+/cast [norangedclip] Aimed Shot    -- Only cast if it won't clip auto-shot
+/cast Auto Shot                    -- Fall back to auto
+```
+
+`[norangedclip]` compares the action's cast time against the time remaining on the ranged auto-shot timer. Returns true when there is enough time for the cast to complete before the next auto-shot fires. Works with any cast-time spell — the cast time is read dynamically from the spell tooltip.
+
+`[rangedclip]` is the negated form (true when casting WOULD clip).
 
 ## Combo Point Tracking
 

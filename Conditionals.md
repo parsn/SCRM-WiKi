@@ -50,6 +50,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `myrawhp` | Player raw HP value | — | ✅ | `[myrawhp:>1000]` | | |
 | `myrawpower` | Player raw power value | — | ✅ | `[myrawpower:>=40]` | | |
 | `nextslamclip` / `nonextslamclip` | Instant now will/won't cause next Slam to clip | ✅ | — | `[nonextslamclip]` | | SP_SwingTimer |
+| `rangedclip` / `norangedclip` | Action cast will/won't clip ranged auto-shot | ✅ | — | `[norangedclip]` | | SP_SwingTimer |
 | `notarget` | Player has no target | — | — | `[notarget]` | | |
 | `ohimbue` | Off hand has temporary imbue | ✅ | ✅ | `[noohimbue]` `[ohimbue:Crippling_Poison]` | | |
 | `onswingpending` | On-swing spell pending | ✅ | — | `[onswingpending]` | v2.12 | |
@@ -77,7 +78,7 @@ These default to checking the current target. Most can be redirected with `@unit
 |-------------|-------------|:--:|:-----:|---------|:--:|-------|
 | `alive` | Unit is alive | ✅ | — | `[alive]` | | |
 | `behind` | Behind target / count behind | ✅ | ✅ | `[behind]` `[behind:>=2]` | | UnitXP_SP3 |
-| `buff` | Target has buff (with time/stacks) | ✅ | ✅ | `[buff:Shield>#3]` `[nobuff:Renew/Rejuv]` | | |
+| `buff` | Target has buff (with time/stacks/rank) | ✅ | ✅ | `[buff:Shield>#3]` `[nobuff:Renew/Rejuv]` `[buff:Regrowth(Rank_9)]` | | |
 | `buffcapped` | Target buff bar full (32) | ✅ | — | `[nobuffcapped]` | v2.20 | |
 | `casting` | Target is casting (specific spell) | ✅ | ✅ | `[casting]` `[casting:Heal]` | | |
 | `casttime` | Target cast time remaining (seconds) | ✅ | ✅ | `[casttime:<0.5]` | | |
@@ -86,7 +87,7 @@ These default to checking the current target. Most can be redirected with `@unit
 | `class` | Target class (players only) | ✅ | ✅ | `[class:Warrior/Priest]` | | |
 | `cursive` | GUID-based debuff tracking (time remaining) | ✅ | ✅ | `[cursive:Rake<3]` `[nocursive:Rip]` | | Cursive |
 | `dead` | Unit is dead | ✅ | — | `[dead]` | | |
-| `debuff` | Target has debuff (with time/stacks) | ✅ | ✅ | `[debuff:Moonfire<4]` `[nodebuff:Rake]` | | |
+| `debuff` | Target has debuff (with time/stacks/rank) | ✅ | ✅ | `[debuff:Moonfire<4]` `[nodebuff:Rake]` `[debuff:Moonfire(Rank_10)]` | | |
 | `debuffcapped` | Target debuff bar full | ✅ | — | `[nodebuffcapped]` | v2.20 | |
 | `distance` | Distance in yards | ✅ | ✅ | `[distance:<40]` | | UnitXP_SP3 |
 | `exists` | Unit exists | ✅ | — | `[@mouseover,exists]` | | |
@@ -170,4 +171,22 @@ Scans enemies and soft-casts without changing your target. Requires UnitXP_SP3. 
 /cast [multiscan:nearest,nodebuff:Rake] Rake
 /cast [multiscan:skull,harm] Eviscerate
 /cast [multiscan:nearest,notargeting:tank,harm] Taunt
+```
+
+## Modifiers
+
+Modifiers are special keywords used inside `[...]` that change how the action is performed rather than gating execution. They are evaluated after the spell is cast or item is used.
+
+| Modifier | Description | Example |
+|----------|-------------|---------|
+| `mouseuse` | Auto-clicks the AOE targeting circle at the current cursor position | `/cast [mouseuse] Flamestrike` |
+
+### mouseuse
+
+When a spell or item brings up the ground-targeting circle (e.g., Flamestrike, Blizzard, Stratholme Holy Water), `[mouseuse]` automatically places it at the mouse cursor position. If the spell fails to cast (cooldown, missing item, etc.), no click occurs.
+
+```lua
+/cast [mouseuse] Flamestrike                           -- Cast Flamestrike at cursor
+/use [mouseuse] Stratholme Holy Water                  -- Use Holy Water at cursor
+/cast [mouseuse,mod:shift] Blizzard; Frostbolt         -- Shift: Blizzard at cursor, otherwise Frostbolt
 ```
