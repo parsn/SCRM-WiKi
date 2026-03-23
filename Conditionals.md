@@ -28,7 +28,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `gcd` | GCD is active / time remaining | ✅ | ✅ | `[gcd]` `[gcd:<1]` | | |
 | `group` | Player is in group type | ✅ | ✅ | `[group:party/raid]` | | |
 | `hastarget` | Player has a target | — | — | `[hastarget]` | | |
-| `inbag` | Item exists in bags or equipped | ✅ | ✅ | `[inbag:Hearthstone]` `[noinbag:Soul_Shard]` | | |
+| `inbag` | Item exists in bags (with optional count) | ✅ | ✅ | `[inbag:Hearthstone]` `[noinbag:Soul_Shard]` `[inbag:Soul_Shard<12]` | | |
 | `incominghit` | Incoming attack type/timing | ✅ | ✅ | `[incominghit:crushing]` `[noincominghit:crit]` | v2.24 | |
 | `keydown` | Key is currently held down | ✅ | ✅ | `[keydown:f]` `[keydown:space/enter]` | v2.41 | |
 | `known` | Spell/talent known (with rank) | ✅ | ✅ | `[known:Berserk]` `[known:Frostbolt>#2]` | | |
@@ -51,6 +51,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `myrawpower` | Player raw power value | — | ✅ | `[myrawpower:>=40]` | | |
 | `nextslamclip` / `nonextslamclip` | Instant now will/won't cause next Slam to clip | ✅ | — | `[nonextslamclip]` | | SP_SwingTimer |
 | `rangedclip` / `norangedclip` | Action cast will/won't clip ranged auto-shot | ✅ | — | `[norangedclip]` | | SP_SwingTimer |
+| `rangedtimer` | Ranged swing timer % elapsed | ✅ | ✅ | `[rangedtimer:>80]` | | SP_SwingTimer |
 | `notarget` | Player has no target | — | — | `[notarget]` | | |
 | `ohimbue` | Off hand has temporary imbue | ✅ | ✅ | `[noohimbue]` `[ohimbue:Crippling_Poison]` | | |
 | `onswingpending` | On-swing spell pending | ✅ | — | `[onswingpending]` | v2.12 | |
@@ -59,6 +60,7 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `reactive` | Reactive ability available (on bar) | ✅ | ✅ | `[reactive:Overpower]` | | |
 | `resting` | In rest area | ✅ | — | `[resting]` | | |
 | `rooted` | Player is rooted | ✅ | — | `[rooted]` `[norooted]` | v2.36 | |
+| `rtimer` | Alias for rangedtimer | ✅ | ✅ | `[rtimer:<15]` | | SP_SwingTimer |
 | `selfcasting` | Player is casting or channeling | ✅ | ✅ | `[selfcasting]` `[noselfcasting:Hearthstone]` | | |
 | `slamclip` / `noslamclip` | Slam now will/won't clip auto-attack | ✅ | — | `[noslamclip]` | | SP_SwingTimer |
 | `spellcasttime` | Spell cast time from tooltip (real-time) | ✅ | ✅ | `[spellcasttime:>1.5]` `[spellcasttime:Frostbolt<2]` | | |
